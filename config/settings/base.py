@@ -207,12 +207,6 @@ if CELERY_BROKER_URL.startswith("rediss://"):
     CELERY_BROKER_USE_SSL = {"ssl_cert_reqs": ssl.CERT_REQUIRED}
 
 
-CELERY_BROKER_POOL_LIMIT = 2
-CELERY_BROKER_TRANSPORT_OPTIONS = {
-    "polling_interval": 60,
-    "max_connections": 2,
-}
-
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"

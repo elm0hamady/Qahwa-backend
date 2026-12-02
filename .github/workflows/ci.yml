@@ -60,6 +60,24 @@ jobs:
       - run: python manage.py migrate --noinput
       - run: python manage.py test --noinput
       - run: python manage.py spectacular --file /tmp/qahwa-openapi.yml --validate --fail-on-warn
+      - name: Verify the Redis-backed Celery worker
+        run: |
+          log="$RUNNER_TEMP/qahwa-celery.log"
+          celery -A config worker --pool=solo --loglevel=info >"$log" 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true' EXIT
+          python manage.py shell -c "from apps.accounts.tasks import send_user_confirmation_email; send_user_confirmation_email.delay('CI host', 'ci@example.invalid', 'http://localhost:5173/verify-email/ci/example')"
+          for attempt in {1..20}; do
+            if grep -q 'send_user_confirmation_email.*succeeded' "$log"; then
+              exit 0
+            fi
+            if ! kill -0 "$worker" 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          echo "The Celery worker did not complete the verification task."
+          exit 1
       - run: python manage.py check --deploy --fail-level WARNING --settings=config.settings.prod
       - run: docker build -f Dockerfile.prod -t qahwa-backend:ci .
       - run: docker build -t qahwa-dev:ci .

@@ -1,6 +1,6 @@
 from django.contrib import admin
-from .models import Category, Topic, Question, Answer, Media
 
+from .models import Answer, Category, Media, Question, Topic
 
 admin.site.register(Answer)
 admin.site.register(Media)

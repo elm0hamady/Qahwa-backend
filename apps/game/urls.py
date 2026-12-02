@@ -1,8 +1,14 @@
 from django.urls import path
+
 from .views import (
-    SessionCreateView,SessionDetailView,PlayerAdjustScoreView,
-    SessionQuestionListView,SessionQuestionOpenView,SessionQuestionJudgeView,
-    ScoreboardView,SessionQuestionAnswerView
+    PlayerAdjustScoreView,
+    ScoreboardView,
+    SessionCreateView,
+    SessionDetailView,
+    SessionQuestionAnswerView,
+    SessionQuestionJudgeView,
+    SessionQuestionListView,
+    SessionQuestionOpenView,
 )
 
 urlpatterns = [

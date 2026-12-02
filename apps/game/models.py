@@ -1,8 +1,11 @@
 import uuid
+
+from django.conf import settings
 from django.db import models
 from django.db.models import Q
-from django.conf import settings
-from apps.bank.models import Question,Topic
+
+from apps.bank.models import Question, Topic
+
 
 class Session(models.Model):
     class SessionStatus(models.TextChoices):

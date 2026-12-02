@@ -1,36 +1,46 @@
-# Environment
+# Local environment and credentials
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.pfx
+*.p12
 
-# Python
+# Python and development tools
 __pycache__/
-*.pyc
-*.pyo
-.Python
+*.py[cod]
 *.egg-info/
-
-# Django
-*.log
-media/
-staticfiles/
-db.sqlite3
-
-# Virtual environment
+.venv/
 venv/
 env/
-.venv/
-Lib/
-Scripts/
-Include/
-pyvenv.cfg
-
-# IDE
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.qa/
 .vscode/
 .idea/
 
-# Docker
-docker-compose.override.yml
+# Application data and build output
+*.log
+*.sqlite3
+*.dump
+*.backup
+/media/
+/staticfiles/
+config/media/
+config/staticfiles/
+build/
+dist/
 
-frontend/
-mobile/
+# Local infrastructure and overrides
+/docker-compose.override.yml
+/.dockerignore.local
+/bad.json
+/cloudfront-config.json
+/eip-policy.json
+/launch-data.json
+/fly.toml
+/frontend/
+/mobile/

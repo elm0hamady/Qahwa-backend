@@ -1,6 +1,8 @@
 from django.db.models import Count
-from core.constants import DIFFICULTIES, MIN_QUESTIONS_PER_DIFFICULTY
+
 from apps.bank.models import Question, Topic
+from core.constants import DIFFICULTIES, MIN_QUESTIONS_PER_DIFFICULTY
+
 
 def get_ready_topics():
     ready_topics = []

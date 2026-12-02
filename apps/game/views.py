@@ -1,5 +1,4 @@
 from drf_spectacular.utils import (
-    PolymorphicProxySerializer,
     extend_schema,
     inline_serializer,
 )
@@ -92,19 +91,24 @@ class SessionDetailView(APIView):
     permission_classes = [IsAuthenticated]
 
     @extend_schema(
-        responses=PolymorphicProxySerializer(
-            component_name="CurrentSession",
-            serializers=[
-                SessionSerializer,
-                inline_serializer(
-                    name="NoActiveSession",
-                    fields={
-                        "session": serializers.ChoiceField(choices=[], allow_null=True)
+        responses={
+            200: {
+                "oneOf": [
+                    {"$ref": "#/components/schemas/Session"},
+                    {
+                        "type": "object",
+                        "required": ["session"],
+                        "properties": {
+                            "session": {
+                                "type": "object",
+                                "nullable": True,
+                                "enum": [None],
+                            }
+                        },
                     },
-                ),
-            ],
-            resource_type_field_name=None,
-        )
+                ]
+            }
+        }
     )
     def get(self, request):
         session = get_current_session(host=request.user)

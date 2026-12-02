@@ -62,3 +62,5 @@ jobs:
       - run: python manage.py spectacular --file /tmp/qahwa-openapi.yml --validate --fail-on-warn
       - run: python manage.py check --deploy --fail-level WARNING --settings=config.settings.prod
       - run: docker build -f Dockerfile.prod -t qahwa-backend:ci .
+      - run: docker build -t qahwa-dev:ci .
+      - run: docker run --rm qahwa-dev:ci python -c "import kombu.transport.redis"

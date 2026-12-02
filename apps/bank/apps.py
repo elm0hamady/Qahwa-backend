@@ -6,4 +6,4 @@ class BankConfig(AppConfig):
     name = 'apps.bank'
 
     def ready(self):
-        from . import signals
+        from . import signals  # noqa: F401
